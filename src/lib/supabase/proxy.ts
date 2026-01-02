@@ -2,12 +2,16 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 const isPublicPath = (pathname: string): boolean => {
-  // ✅ 퍼블릭 경로 목록 (원하는 만큼 추가)
+  // ✅ 퍼블릭
   if (pathname === '/') return true
   if (pathname.startsWith('/login')) return true
   if (pathname.startsWith('/signup')) return true
-  if (pathname.startsWith('/auth')) return true // (선택) auth 관련 라우트 묶음
-  if (pathname.startsWith('/public')) return true // (선택)
+  if (pathname.startsWith('/auth')) return true
+
+  // ✅ 오늘 추가: 탭 라우트는 우선 퍼블릭 (준비중 페이지도 보여주기)
+  if (pathname.startsWith('/nearby')) return true
+  if (pathname.startsWith('/community')) return true
+
   return false
 }
 

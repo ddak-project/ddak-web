@@ -1,4 +1,5 @@
 import { ReactElement } from 'react'
+import Link from 'next/link'
 
 export type GameListItem = {
   id: string
@@ -27,26 +28,28 @@ type Props = {
 
 const GameCard = ({ game }: Props): ReactElement => {
   return (
-    <article className="jk-card">
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold leading-snug">{game.title}</h3>
-        <span className="jk-badge shrink-0">{game.category}</span>
-      </div>
+    <Link href={`/game/${game.id}`} className="block">
+      <article className="jk-card">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-semibold leading-snug">{game.title}</h3>
+          <span className="jk-badge shrink-0">{game.category}</span>
+        </div>
 
-      <p className="mt-2 text-sm text-[color:var(--color-muted-foreground)]">
-        {game.region} · {formatKoreanDateTime(game.start_at)}
-      </p>
+        <p className="mt-2 text-sm text-[color:var(--color-muted-foreground)]">
+          {game.region} · {formatKoreanDateTime(game.start_at)}
+        </p>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {game.prefer_tags?.slice(0, 3).map((tag) => (
-          <span key={tag} className="text-xs border px-2 py-1" style={{ borderRadius: 'var(--radius-sm)' }}>
-            #{tag}
-          </span>
-        ))}
-      </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {game.prefer_tags?.slice(0, 3).map((tag) => (
+            <span key={tag} className="text-xs border px-2 py-1" style={{ borderRadius: 'var(--radius-sm)' }}>
+              #{tag}
+            </span>
+          ))}
+        </div>
 
-      <div className="mt-3 text-xs text-[color:var(--color-muted-foreground)]">최소 3명 · 정원 {game.capacity}명</div>
-    </article>
+        <div className="mt-3 text-xs text-[color:var(--color-muted-foreground)]">최소 3명 · 정원 {game.capacity}명</div>
+      </article>
+    </Link>
   )
 }
 
