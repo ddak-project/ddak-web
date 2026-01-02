@@ -1,1 +1,182 @@
+/* src/app/globals.css */
+/* ✅ Tailwind v4: 반드시 최상단 */
 @import 'tailwindcss';
+
+/* ===== jamkkannolja design tokens (90s KR retro + minimal) ===== */
+:root {
+  /* Base */
+  --color-paper: #faf9f6;
+  --color-ink: #111111;
+  --color-ink-soft: #333333;
+
+  /* Primary */
+  --color-primary: #1f3a5f;
+  --color-primary-muted: #3b5876;
+  --color-primary-soft: #e6edf4;
+
+  /* Accent */
+  --color-accent-red: #c0392b;
+  --color-accent-yellow: #f2c94c;
+  --color-accent-green: #2e8b57;
+
+  /* Semantic */
+  --color-success: #2e8b57;
+  --color-warning: #f2994a;
+  --color-danger: #c0392b;
+  --color-disabled: #cfcfcf;
+
+  /* Typography */
+  --font-sans: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Font size */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+}
+
+/* ✅ Tailwind v4: @theme로 "토큰 → Tailwind 유틸" 연결 */
+@theme {
+  /* colors */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-ink-soft);
+
+  --color-primary: var(--color-primary);
+  --color-primary-muted: var(--color-primary-muted);
+  --color-primary-soft: var(--color-primary-soft);
+
+  --color-accent-red: var(--color-accent-red);
+  --color-accent-yellow: var(--color-accent-yellow);
+  --color-accent-green: var(--color-accent-green);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-disabled: var(--color-disabled);
+
+  /* font */
+  --font-sans: var(--font-sans);
+
+  /* radius */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  /* shadow */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+
+  /* timing */
+  --ease-default: var(--ease-default);
+  --duration-fast: var(--duration-fast);
+  --duration-normal: var(--duration-normal);
+}
+
+/* ✅ 기본 베이스 스타일 (Tailwind v4에서도 layer 사용 가능) */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* 입력 요소 레트로-미니멀 톤 */
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+}
+
+/* ✅ 자주 쓰는 컴포넌트 유틸(선택) */
+@layer components {
+  .jk-container {
+    @apply mx-auto max-w-md p-6;
+  }
+
+  .jk-card {
+    @apply border p-4;
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .jk-badge {
+    @apply text-xs px-2 py-1 border;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .jk-btn {
+    @apply px-4 py-2 border transition;
+    border-radius: var(--radius-sm);
+    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-normal);
+  }
+
+  .jk-btn-primary {
+    @apply px-4 py-2 border transition;
+    border-radius: var(--radius-sm);
+    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-normal);
+    background: var(--color-ink);
+    color: white;
+    border-color: var(--color-ink);
+  }
+
+  .jk-btn-outline {
+    @apply px-4 py-2 border transition;
+    border-radius: var(--radius-sm);
+    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-normal);
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .jk-input {
+    @apply w-full border px-3 py-2;
+    border-radius: var(--radius-sm);
+    background: white;
+  }
+
+  .jk-select {
+    @apply w-full border px-3 py-2;
+    border-radius: var(--radius-sm);
+    background: white;
+  }
+}

@@ -1,6 +1,6 @@
+import { ReactElement, ReactNode } from 'react'
 import type { Metadata } from 'next'
 import '@/styles/globals.css'
-import { ReactElement, ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: '잠깐놀자',
