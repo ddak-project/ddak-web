@@ -1,5 +1,6 @@
 import { ReactElement } from 'react'
 import Link from 'next/link'
+import GameLikeButton from '@/components/game/like/GameLikeButton'
 
 export type GameListItem = {
   id: string
@@ -10,6 +11,9 @@ export type GameListItem = {
   end_at: string
   capacity: number
   prefer_tags: string[] | null
+
+  like_count: number
+  is_liked: boolean
 }
 
 const formatKoreanDateTime = (iso: string): string => {
@@ -32,7 +36,11 @@ const GameCard = ({ game }: Props): ReactElement => {
       <article className="jk-card">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-semibold leading-snug">{game.title}</h3>
-          <span className="jk-badge shrink-0">{game.category}</span>
+
+          <div className="flex items-center gap-2">
+            <GameLikeButton gameId={game.id} initialLiked={game.is_liked} initialCount={game.like_count} />
+            <span className="jk-badge shrink-0">{game.category}</span>
+          </div>
         </div>
 
         <p className="mt-2 text-sm text-[color:var(--color-muted-foreground)]">

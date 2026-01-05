@@ -1,11 +1,12 @@
 import { ReactElement } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import GameLikeButton from '@/components/game/like/GameLikeButton'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 type PageProps = {
-  params: { id: string }
-  searchParams?: Record<string, string | string[] | undefined>
+  params: Promise<{ id: string }>
+  searchParams?: Promise<Record<string, string | string[] | undefined>>
 }
 
 type GameDetail = {
@@ -27,6 +28,10 @@ type GameDetail = {
   host_note: string | null
   status: 'OPEN' | 'CLOSED' | 'ENDED' | 'CANCELED' | string
   created_at: string
+
+  // ✅ 좋아요 추가
+  like_count: number
+  is_liked: boolean
 }
 
 type TabKey = 'info' | 'qna' | 'review'
@@ -73,7 +78,7 @@ const mapSpaceDecision = (v: string): string => {
   return v
 }
 
-const getTab = (searchParams?: PageProps['searchParams']): TabKey => {
+const getTab = (searchParams?: Record<string, string | string[] | undefined>): TabKey => {
   const raw = normalizeParam(searchParams?.tab)
   if (raw === 'qna' || raw === 'review' || raw === 'info') return raw
   return 'info'
@@ -102,27 +107,57 @@ const TabButton = ({ href, active, label }: { href: string; active: boolean; lab
 
 const GameDetailPage = async ({ params, searchParams }: PageProps): Promise<ReactElement> => {
   const supabase = await createSupabaseServerClient()
+  const { id } = await params
+  const resolvedSearchParams = searchParams ? await searchParams : undefined
 
-  // (옵션) 로그인 유저도 가져두면, 이후 “참여 신청” 버튼 분기할 때 유용
+  // 로그인 유저
   const {
     data: { user }
   } = await supabase.auth.getUser()
 
+  // 게임 상세
   const { data: game, error } = await supabase
     .from('games')
     .select(
       'id,host_id,title,category,description,talk_level,activity_level,space_type,space_decision,region,start_at,end_at,capacity,prefer_tags,avoid_tags,host_note,status,created_at'
     )
-    .eq('id', params.id)
+    .eq('id', id)
     .single()
 
   if (error || !game) notFound()
 
-  const g = game as GameDetail
-  const tab = getTab(searchParams)
+  // ✅ 좋아요 수 (뷰) — 없으면 0
+  const { data: likeCountRow } = await supabase
+    .from('game_like_counts')
+    .select('like_count')
+    .eq('game_id', id)
+    .maybeSingle()
+
+  const like_count = likeCountRow?.like_count ?? 0
+
+  // ✅ 내가 좋아요 했는지
+  let is_liked = false
+  if (user?.id) {
+    const { data: likedRow } = await supabase
+      .from('game_likes')
+      .select('id')
+      .eq('game_id', id)
+      .eq('user_id', user.id)
+      .maybeSingle()
+
+    is_liked = Boolean(likedRow?.id)
+  }
+
+  const g: GameDetail = {
+    ...(game as Omit<GameDetail, 'like_count' | 'is_liked'>),
+    like_count,
+    is_liked
+  }
+
+  const tab = getTab(resolvedSearchParams)
 
   const isHost = Boolean(user?.id && user.id === g.host_id)
-  const canApply = g.status === 'OPEN' // Day4에 신청 로직 붙일 때 기준으로 사용
+  const canApply = g.status === 'OPEN'
 
   return (
     <main className="jk-container">
@@ -131,11 +166,14 @@ const GameDetailPage = async ({ params, searchParams }: PageProps): Promise<Reac
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-2">
             <h1 className="text-2xl font-bold leading-snug">{g.title}</h1>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge>{g.category}</Badge>
               <span className="text-xs border px-2 py-1" style={{ borderRadius: 'var(--radius-sm)' }}>
                 {g.status}
               </span>
+
+              {/* ✅ 좋아요 버튼 (상세) */}
+              <GameLikeButton gameId={g.id} initialLiked={g.is_liked} initialCount={g.like_count} />
             </div>
           </div>
 
@@ -176,7 +214,6 @@ const GameDetailPage = async ({ params, searchParams }: PageProps): Promise<Reac
 
         <div className="mt-4 text-xs text-[color:var(--color-muted-foreground)]">최소 3명 · 정원 {g.capacity}명</div>
 
-        {/* CTA (Day4에서 신청 기능 붙이면 이 버튼이 살아남) */}
         <div className="mt-4 grid grid-cols-2 gap-3">
           <button className="jk-btn-outline" type="button">
             공유
@@ -266,7 +303,6 @@ const GameDetailPage = async ({ params, searchParams }: PageProps): Promise<Reac
         </div>
       </section>
 
-      {/* 하단 안전장치 */}
       <div className="mt-8">
         <p className="text-xs text-[color:var(--color-muted-foreground)]">
           ※ 잠깐놀자는 친목이 아닌 “놀이”를 중개합니다. 참여 후 취소는 시작 24시간 전까지만 가능해요.

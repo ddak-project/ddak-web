@@ -80,10 +80,10 @@ const IconMy = (active: boolean): ReactElement => (
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: '홈', icon: IconHome },
-  { href: '/liked', label: '관심', icon: IconHeart },
+  { href: '/like', label: '관심', icon: IconHeart },
   { href: '/game/new', label: '등록', icon: IconPlus, isCenter: true },
   { href: '/community', label: '커뮤니티', icon: IconCommunity },
-  { href: '/my', label: '마이', icon: IconMy }
+  { href: '/mypage', label: '마이', icon: IconMy }
 ]
 
 const BottomNav = (): ReactElement => {
