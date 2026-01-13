@@ -80,3 +80,5 @@ pids
 tmp/
 temp/
 
+playwright/.auth/
+playwright/.auth/*

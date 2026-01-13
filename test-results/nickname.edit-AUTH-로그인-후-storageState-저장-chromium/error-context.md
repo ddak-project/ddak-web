@@ -1,0 +1,42 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - heading "로그인" [level=1] [ref=e4]
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - text: 이메일
+        - textbox "이메일" [ref=e7]: yha0118@gmail.com
+      - generic [ref=e8]:
+        - text: 비밀번호
+        - textbox "비밀번호" [ref=e9]: qlqj4860!@
+      - paragraph [ref=e10]: Invalid login credentials
+      - button "로그인" [ref=e11]
+      - button "회원가입" [ref=e12]
+  - navigation "하단 내비게이션" [ref=e13]:
+    - generic [ref=e14]:
+      - link "홈" [ref=e15] [cursor=pointer]:
+        - /url: /
+        - img [ref=e17]
+        - generic [ref=e19]: 홈
+      - link "관심" [ref=e20] [cursor=pointer]:
+        - /url: /like
+        - img [ref=e22]
+        - generic [ref=e24]: 관심
+      - link "놀이 등록" [ref=e25] [cursor=pointer]:
+        - /url: /game/new
+        - img [ref=e27]
+        - generic [ref=e29]: 등록
+      - link "커뮤니티" [ref=e30] [cursor=pointer]:
+        - /url: /community
+        - img [ref=e32]
+        - generic [ref=e34]: 커뮤니티
+      - link "마이" [ref=e35] [cursor=pointer]:
+        - /url: /mypage
+        - img [ref=e37]
+        - generic [ref=e40]: 마이
+  - button "Open Next.js Dev Tools" [ref=e46] [cursor=pointer]:
+    - img [ref=e47]
+  - alert [ref=e50]
+```
